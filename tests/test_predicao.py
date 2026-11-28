@@ -6,7 +6,7 @@ import pytest
 
 from src.config import caminho
 from src.modelos import montar_pipeline
-from src.predicao import explicar, main, preparar_entrada, prever
+from src.predicao import carteira_tipica, explicar, main, preparar_entrada, prever
 
 
 @pytest.fixture
@@ -65,7 +65,8 @@ def test_prever_classe_coerente_com_limiar(modelo):
     assert res["classe"] == "fraude"
     assert 0 <= res["probabilidade"] <= 1
     assert prever({"f0": 1.0}, pipe, {**meta, "limiar": 1.01})["classe"] == "legítima"
-    assert set(res) == {"probabilidade", "classe", "limiar", "contribuicoes", "campos_preenchidos", "mensagem"}
+    assert set(res) == {"probabilidade", "classe", "limiar", "contribuicoes", "campos_preenchidos", "mensagem",
+                        "avisos"}
 
 
 def test_explicar_ordena_e_direcao(modelo, sintetico):
@@ -95,3 +96,34 @@ def test_prever_modelo_real():
     res = prever(carteira)
     assert res["classe"] == "fraude"
     assert np.isfinite(res["probabilidade"])
+
+
+@pytest.fixture
+def modelo_erc20(sintetico, cfg_rapido):
+    X, y, _ = sintetico
+    X = X.rename(columns={"f4": "erc20_a", "f5": "total_erc20_tnxs"})
+    feats = list(X.columns)
+    pipe = montar_pipeline("logistic_regression", feats, y, cfg_rapido).fit(X, y)
+    meta = {"features": feats, "medianas": {f: float(X[f].median()) for f in feats}, "limiar": 0.5}
+    return pipe, meta
+
+
+def test_prever_avisa_erc20_preenchido(modelo_erc20):
+    pipe, meta = modelo_erc20
+    res = prever({"f0": 1.0}, pipe, meta)
+    assert len(res["avisos"]) == 1 and "ERC20" in res["avisos"][0]
+    completo = prever({"f0": 1.0, "erc20_a": 0.3, "total_erc20_tnxs": 2.0}, pipe, meta)
+    assert completo["avisos"] == []
+
+
+def test_carteira_tipica():
+    df = pd.DataFrame({
+        "flag": [0, 0, 0, 1, 0],
+        "sent_tnx": [1.0, 5.0, 100.0, 5.0, 5.0],
+        "total_erc20_tnxs": [0.0, 2.0, 50.0, 2.0, np.nan],
+    })
+    feats = ["sent_tnx", "total_erc20_tnxs"]
+    legit = carteira_tipica(df, feats, 0)
+    assert legit.name == 1                      # a do meio entre as legítimas com dados ERC20
+    assert carteira_tipica(df, feats, 1).name == 3
+    assert list(legit.index) == list(df.columns)

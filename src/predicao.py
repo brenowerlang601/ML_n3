@@ -26,9 +26,13 @@ from pathlib import Path
 import pandas as pd
 
 from src.artefato import carregar_modelo
-from src.dados import ALVO, ID, normalizar_nome
+from src.dados import ALVO, ID, colunas_erc20, normalizar_nome, sem_erc20
+from src.preprocessamento import log_com_sinal
 
 SEMPRE_IGNORADAS = {ID, ALVO}
+AVISO_ERC20 = ("Campos ERC20 não informados foram preenchidos com a mediana do treino. Nos dados de treino, "
+               "esses valores aparecem nas fraudes sem nenhum dado ERC20, e o modelo associa esse padrão a fraude "
+               "(artefato da coleta). Informe os campos ERC20 para um resultado confiável.")
 
 
 def _valor_ausente(v) -> bool:
@@ -119,6 +123,7 @@ def prever(carteira: dict | pd.DataFrame, pipeline=None, metadados: dict | None 
     limiar = float(metadados["limiar"])
     classe = "fraude" if prob >= limiar else "legítima"
     contrib = explicar(pipeline, entrada, metadados, top_n)
+    avisos = [AVISO_ERC20] if set(preenchidos) & set(colunas_erc20(metadados["features"])) else []
     return {
         "probabilidade": prob,
         "classe": classe,
@@ -126,7 +131,21 @@ def prever(carteira: dict | pd.DataFrame, pipeline=None, metadados: dict | None 
         "contribuicoes": contrib,
         "campos_preenchidos": preenchidos,
         "mensagem": _mensagem(prob, classe, contrib),
+        "avisos": avisos,
     }
+
+
+def carteira_tipica(df: pd.DataFrame, features: list[str], classe: int) -> pd.Series:
+    """Carteira real da ``classe`` mais próxima da mediana da própria classe (só entre as com dados ERC20).
+
+    Serve de ponto de partida para a entrada manual: um vetor de medianas não é uma carteira real e, por causa
+    da imputação, ainda imita o padrão "sem dados ERC20".
+    """
+    sub = df[(df[ALVO] == classe) & ~sem_erc20(df, features)]
+    z = log_com_sinal(sub[features].astype(float))
+    escala = z.std().replace(0, 1).fillna(1)
+    distancia = ((z - z.median()) / escala).abs().sum(axis=1)
+    return df.loc[distancia.idxmin()]
 
 
 def formatar_resultado(resultado: dict) -> str:
@@ -140,6 +159,7 @@ def formatar_resultado(resultado: dict) -> str:
         linhas.append(f"  {c['feature']:<45} {c['valor']:>14g}  {c['efeito']:+.3f} → {c['direcao']}")
     if resultado["campos_preenchidos"]:
         linhas.append(f"Campos preenchidos com a mediana do treino: {len(resultado['campos_preenchidos'])}")
+    linhas += [f"ATENÇÃO: {a}" for a in resultado.get("avisos", [])]
     return "\n".join(linhas)
 
 
