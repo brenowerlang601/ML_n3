@@ -122,3 +122,13 @@ def test_ajustar_final_devolve_params(sintetico, cfg_rapido):
     assert pipe.predict_proba(X).shape == (len(X), 2)
     pipe_d, params_d = ajustar_final("dummy", X, y, feats, cfg_rapido)
     assert params_d == {} and pipe_d.predict_proba(X).shape == (len(X), 2)
+
+
+def test_candidatos_configurados():
+    assert carregar_config()["modelos"]["candidatos"] == ["dummy", "logistic_regression", "random_forest", "xgboost"]
+
+
+def test_pipeline_rf_balanceado(sintetico):
+    _, y, feats = sintetico
+    pipe = montar_pipeline("random_forest", feats, y, carregar_config())
+    assert pipe.named_steps["modelo"].class_weight == "balanced"

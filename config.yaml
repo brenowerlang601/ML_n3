@@ -24,7 +24,7 @@ selecao:
   ordem_simplicidade: [logistic_regression, random_forest, xgboost]
 
 modelos:
-  candidatos: [dummy, logistic_regression, xgboost]
+  candidatos: [dummy, logistic_regression, random_forest, xgboost]
   logistic_regression:
     fixos: {max_iter: 2000, class_weight: balanced}
     grade: {C: [0.01, 0.1, 1.0, 10.0]}

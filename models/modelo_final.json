@@ -124,6 +124,18 @@
       "roc_auc_media": 0.9770090051062624,
       "roc_auc_desvio": 0.003930031734047556
     },
+    "random_forest": {
+      "average_precision_media": 0.9942668604451148,
+      "average_precision_desvio": 0.0009899527743535037,
+      "f1_media": 0.9639503973311918,
+      "f1_desvio": 0.0030700566018874486,
+      "precision_media": 0.9687655532442596,
+      "precision_desvio": 0.004257521390329907,
+      "recall_media": 0.9592563317195271,
+      "recall_desvio": 0.008441402080759755,
+      "roc_auc_media": 0.9981292603179737,
+      "roc_auc_desvio": 0.000511076466907334
+    },
     "xgboost": {
       "average_precision_media": 0.9958316756369708,
       "average_precision_desvio": 0.001096678208626845,
@@ -181,5 +193,5 @@
     "xgboost": "3.4.1",
     "pandas": "3.1.1"
   },
-  "data_treino": "2026-11-28T17:32:21+00:00"
+  "data_treino": "2026-11-28T17:41:05+00:00"
 }

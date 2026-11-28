@@ -27,7 +27,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 pytest -q                                              # testes
-python -m src.treinar                                  # treina e avalia (≈ 3 min), grava models/ e reports/
+python -m src.treinar                                  # treina e avalia (≈ 7 min), grava models/ e reports/
 python -m src.predicao exemplos/carteira_exemplo.json  # prevê uma carteira nova
 ```
 
@@ -38,7 +38,7 @@ O modelo treinado já está versionado em `models/`, então a predição funcion
 ```text
 CSV ─► limpeza (nomes, identificadores, categóricas sujas) ─► deduplicação por endereço
     ─► split estratificado 80% treino / 20% teste
-    ─► treino: CV aninhada (5 dobras externas × 3 internas) compara baseline, Regressão Logística e XGBoost
+    ─► treino: CV aninhada (5 dobras externas × 3 internas) compara baseline, Regressão Logística, Random Forest e XGBoost
          Pipeline = log com sinal → imputação pela mediana → padronização → modelo   (ajustado dentro de cada dobra)
     ─► escolha do modelo pela PR-AUC (empate → o mais simples)
     ─► limiar de decisão escolhido com previsões out-of-fold do treino (máximo F1)
@@ -53,6 +53,7 @@ Validação cruzada aninhada no treino (7.852 carteiras), média ± desvio das 5
 |---|---:|---:|---:|---:|---:|
 | Baseline (aleatório estratificado) | 0,223 ± 0,003 | 0,227 ± 0,015 | 0,225 | 0,230 | 0,502 |
 | Regressão Logística | 0,895 ± 0,022 | 0,879 ± 0,013 | 0,811 | 0,959 | 0,977 |
+| Random Forest | 0,994 ± 0,001 | 0,964 ± 0,003 | 0,969 | 0,959 | 0,998 |
 | **XGBoost** | **0,996 ± 0,001** | **0,973 ± 0,005** | **0,975** | **0,971** | **0,999** |
 
 Modelo final: **XGBoost** (200 árvores, profundidade 6, taxa de aprendizado 0,1), limiar **0,5106**.
