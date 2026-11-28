@@ -1,0 +1,22 @@
+# Python 3.12. Versões exatas: o modelo salvo (joblib) só carrega de volta
+# com as mesmas versões de scikit-learn e XGBoost.
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+pyarrow==26.0.1
+pyyaml==6.0.3
+matplotlib==3.11.2
+joblib==1.6.0
+
+# demonstração
+streamlit==1.67.0
+
+# notebooks
+nbconvert==7.17.2
+nbformat==5.11.1
+ipykernel==7.4.0
+jupyter==1.1.1
+
+# testes
+pytest==9.2.0

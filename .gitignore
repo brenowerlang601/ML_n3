@@ -1,0 +1,16 @@
+# documentação interna do grupo (não vai para o repositório)
+documentacao/
+.superpowers/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# sistema / IDE
+.DS_Store
+.vscode/
+.idea/

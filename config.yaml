@@ -1,0 +1,43 @@
+# Configuração central do projeto. Todos os caminhos são relativos à raiz do repositório.
+seed: 42
+
+dados:
+  csv: data/raw/transaction_dataset.csv
+  id: Address
+  alvo: FLAG
+  colunas_descartadas: ["Unnamed: 0", Index]          # identificadores/índices
+  categoricas_descartadas:                             # alta cardinalidade, valores sujos ("0", vazio)
+    - ERC20 most sent token type
+    - ERC20_most_rec_token_type
+
+split:
+  teste: 0.20          # hold-out estratificado, usado uma única vez na avaliação final
+
+cv:
+  externo: 5           # CV aninhada: laço externo estima o desempenho
+  interno: 3           # CV aninhada: laço interno escolhe os hiperparâmetros
+  n_iter: 10           # iterações do RandomizedSearchCV
+  final: 5             # busca final no treino inteiro e previsões out-of-fold para o limiar
+
+selecao:
+  metrica: average_precision                           # PR-AUC: independe do limiar, boa para classes desbalanceadas
+  ordem_simplicidade: [logistic_regression, random_forest, xgboost]
+
+modelos:
+  candidatos: [dummy, logistic_regression, xgboost]
+  logistic_regression:
+    fixos: {max_iter: 2000, class_weight: balanced}
+    grade: {C: [0.01, 0.1, 1.0, 10.0]}
+  random_forest:
+    fixos: {class_weight: balanced, n_jobs: -1}
+    grade: {n_estimators: [200, 400], max_depth: [null, 8, 16], min_samples_leaf: [1, 3, 5]}
+  xgboost:
+    fixos: {subsample: 0.9, colsample_bytree: 0.9, tree_method: hist, eval_metric: logloss, n_jobs: 1}
+    grade: {n_estimators: [200, 400], max_depth: [3, 4, 6], learning_rate: [0.05, 0.1]}
+
+saida:
+  modelo: models/modelo_final.joblib
+  metadados: models/modelo_final.json
+  comparacao: reports/comparacao_cv.csv
+  importancia: reports/importancia.csv
+  figuras: reports/figuras
