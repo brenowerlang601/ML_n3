@@ -99,6 +99,16 @@
     "erc20_uniq_sent_token_name": 0.0,
     "erc20_uniq_rec_token_name": 1.0
   },
+  "top_features": [
+    "total_erc20_tnxs",
+    "unique_received_from_addresses",
+    "time_diff_between_first_and_last_mins",
+    "total_transactions_including_tnx_to_create_contract",
+    "avg_val_received",
+    "erc20_max_val_rec",
+    "erc20_total_ether_received",
+    "erc20_min_val_rec"
+  ],
   "metricas_cv": {
     "dummy": {
       "average_precision_media": 0.22280798349579634,
@@ -193,5 +203,5 @@
     "xgboost": "3.4.1",
     "pandas": "3.1.1"
   },
-  "data_treino": "2026-11-28T17:41:05+00:00"
+  "data_treino": "2026-11-28T17:49:27+00:00"
 }

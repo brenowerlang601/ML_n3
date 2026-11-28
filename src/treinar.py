@@ -7,7 +7,7 @@
 3. escolhe o algoritmo (maior PR-AUC; empate → o mais simples);
 4. busca os hiperparâmetros no treino inteiro e ajusta o modelo final;
 5. escolhe o limiar com previsões out-of-fold do treino;
-6. avalia UMA vez no teste (modelo final e baseline);
+6. avalia UMA vez no teste (modelo final e baseline) e mede a importância por permutação;
 7. salva ``models/modelo_final.joblib`` e ``models/modelo_final.json``.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import sklearn
 import xgboost
 
 from src.artefato import salvar_modelo
-from src.avaliacao import escolher_limiar, metricas, probabilidades_oof
+from src.avaliacao import escolher_limiar, importancia_permutacao, metricas, probabilidades_oof
 from src.config import caminho, carregar_config
 from src.dados import ALVO, preparar_dados
 from src.modelos import ajustar_final, comparar_modelos, escolher_modelo
@@ -47,6 +47,13 @@ def executar_treino(cfg: dict | None = None, algoritmos: list[str] | None = None
     limiar = escolher_limiar(y, proba_oof)
 
     baseline, _ = ajustar_final("dummy", X, y, feats, cfg)
+
+    # importância por permutação no teste: o que o modelo final usa em dados que não viu
+    importancia = importancia_permutacao(modelo, X_te, y_te, cfg)
+    if salvar:
+        arq = caminho(cfg["saida"]["importancia"])
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        importancia.to_csv(arq, index=False)
     metadados = {
         "algoritmo": algoritmo,
         "hiperparametros": params,
@@ -54,6 +61,7 @@ def executar_treino(cfg: dict | None = None, algoritmos: list[str] | None = None
         "features": feats,
         "colunas_ignoradas": sorted(dados.descartadas),
         "medianas": {f: float(v) for f, v in X.median().items()},
+        "top_features": list(importancia["feature"][:8]),
         "metricas_cv": tabela.to_dict(orient="index"),
         "metricas_oof": metricas(y, proba_oof, limiar),
         "metricas_teste": metricas(y_te, modelo.predict_proba(X_te)[:, 1], limiar),

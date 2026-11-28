@@ -36,3 +36,16 @@ def test_metadados_listam_colunas_ignoradas(tmp_path):
     assert "unnamed_0" in meta["colunas_ignoradas"]
     assert "erc20_most_sent_token_type" in meta["colunas_ignoradas"]
     assert not set(meta["colunas_ignoradas"]) & set(meta["features"])
+
+
+@pytest.mark.integracao
+def test_executar_treino_grava_top_features(tmp_path):
+    cfg = copy.deepcopy(carregar_config())
+    cfg["cv"] = {"externo": 2, "interno": 2, "n_iter": 1, "final": 2}
+    cfg["saida"] = {k: str(tmp_path / v) for k, v in cfg["saida"].items()}
+    meta = executar_treino(cfg, algoritmos=["dummy", "logistic_regression"])
+    assert len(meta["top_features"]) == 8
+    assert set(meta["top_features"]) <= set(meta["features"])
+    imp = pd.read_csv(tmp_path / "reports/importancia.csv")
+    assert list(imp.columns) == ["feature", "media", "desvio"]
+    assert list(imp["feature"][:8]) == meta["top_features"]
