@@ -220,10 +220,13 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
 
 ## Integrantes e contribuições
 
+Todos participaram da definição do problema, da escolha do dataset e da revisão final dos resultados. Cada
+integrante ficou responsável por uma etapa do fluxo e apresenta essa parte:
+
 | Integrante | Contribuição |
 |---|---|
-| Breno | _a preencher pelo grupo_ |
-| Daniel | _a preencher pelo grupo_ |
-| Eduarda | _a preencher pelo grupo_ |
-| Eduardo | _a preencher pelo grupo_ |
-| Laura | _a preencher pelo grupo_ |
+| Breno | Estrutura do repositório e configuração central (`config.yaml`); fluxo de treino de ponta a ponta (`src/treinar.py`) e persistência do modelo final (`src/artefato.py`); organização dos commits no GitHub. |
+| Laura | Carga, limpeza e deduplicação dos dados e separação treino/teste (`src/dados.py`); análise exploratória ([`01_eda`](notebooks/01_eda.ipynb)), incluindo a descoberta da ausência de dados ERC20 nas fraudes. |
+| Eduarda | Pré-processamento (`src/preprocessamento.py`: log com sinal, mediana, padronização); definição dos candidatos, busca de hiperparâmetros e validação cruzada aninhada (`src/modelos.py`, [`02_modelagem`](notebooks/02_modelagem.ipynb)). |
+| Eduardo | Avaliação (`src/avaliacao.py`, [`03_avaliacao`](notebooks/03_avaliacao.ipynb)): escolha do limiar out-of-fold, métricas no teste, análise de erros, importância por permutação e experimento ERC20. |
+| Daniel | Demonstração de uso: função `prever` com explicação e CLI (`src/predicao.py`) e interface Streamlit (`app/demo.py`); testes automatizados (`tests/`); redação do README, considerações finais e referências. |
