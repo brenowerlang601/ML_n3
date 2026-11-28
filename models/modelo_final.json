@@ -46,6 +46,19 @@
     "erc20_uniq_sent_token_name",
     "erc20_uniq_rec_token_name"
   ],
+  "colunas_ignoradas": [
+    "erc20_avg_time_between_contract_tnx",
+    "erc20_avg_time_between_rec_2_tnx",
+    "erc20_avg_time_between_rec_tnx",
+    "erc20_avg_time_between_sent_tnx",
+    "erc20_avg_val_sent_contract",
+    "erc20_max_val_sent_contract",
+    "erc20_min_val_sent_contract",
+    "erc20_most_rec_token_type",
+    "erc20_most_sent_token_type",
+    "index",
+    "unnamed_0"
+  ],
   "medianas": {
     "avg_min_between_sent_tnx": 17.535,
     "avg_min_between_received_tnx": 520.98,
@@ -168,5 +181,5 @@
     "xgboost": "3.4.1",
     "pandas": "3.1.1"
   },
-  "data_treino": "2026-11-28T17:28:06+00:00"
+  "data_treino": "2026-11-28T17:32:21+00:00"
 }

@@ -52,6 +52,7 @@ def executar_treino(cfg: dict | None = None, algoritmos: list[str] | None = None
         "hiperparametros": params,
         "limiar": limiar,
         "features": feats,
+        "colunas_ignoradas": sorted(dados.descartadas),
         "medianas": {f: float(v) for f, v in X.median().items()},
         "metricas_cv": tabela.to_dict(orient="index"),
         "metricas_oof": metricas(y, proba_oof, limiar),
