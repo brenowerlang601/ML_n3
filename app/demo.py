@@ -157,7 +157,9 @@ def main():
     else:
         modo_nova(meta)
     st.info("**Limitação:** no dataset, carteiras sem nenhum dado de tokens ERC20 são sempre fraudes (artefato da "
-            "coleta). O modelo aprende esse atalho; sem ele, o F1 no teste cai de 0,965 para cerca de 0,94. "
+            "coleta). O modelo aprende esse atalho; nas carteiras com dados ERC20, o F1 no teste é de cerca de 0,94 "
+            "(contra 0,965 no total). A amostra tem 22% de fraudes, bem mais que na realidade, então em uso real "
+            "haveria mais alarmes falsos. "
             "Use o resultado para **priorizar revisões**, não como veredito automático.")
     st.sidebar.caption(f"Modelo: {meta['algoritmo']} · treinado em {meta['n_treino']:,} carteiras".replace(",", "."))
 

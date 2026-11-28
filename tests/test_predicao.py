@@ -127,3 +127,9 @@ def test_carteira_tipica():
     assert legit.name == 1                      # a do meio entre as legítimas com dados ERC20
     assert carteira_tipica(df, feats, 1).name == 3
     assert list(legit.index) == list(df.columns)
+
+
+def test_valor_infinito(modelo):
+    _, meta = modelo
+    with pytest.raises(ValueError, match="f1"):
+        preparar_entrada({"f0": 1.0, "f1": float("inf")}, meta)

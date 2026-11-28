@@ -155,8 +155,8 @@ Para medir quanto do desempenho vem desse atalho:
 | Só carteiras do teste **com** dados ERC20 | 0,947 | 0,967 | 0,929 | 0,989 |
 | Re-treinado e testado **sem** carteiras sem ERC20 | **0,944** | 0,963 | 0,925 | 0,987 |
 
-Sem o atalho, o F1 cai cerca de 2 pontos: **o modelo continua forte**, e ~0,94 é a estimativa mais honesta para
-dados reais.
+Sem o atalho, o F1 cai cerca de 2 pontos (em parte só porque as fraudes sem ERC20 eram as mais fáceis): **o modelo
+continua forte**, e ~0,94 é a melhor estimativa, nesta amostra, para carteiras com dados ERC20.
 
 ![Importância por permutação](reports/figuras/03_importancia.png)
 
@@ -189,7 +189,8 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
 - A EDA revelou um **artefato de coleta** (fraudes sem dados ERC20) que o modelo usa como atalho. Ele foi medido em vez
   de escondido: vale cerca de 2 pontos de F1, e o mecanismo (a imputação vira uma "assinatura") foi explicado e tratado
   na demonstração.
-- **Limitações:** dados estáticos de 2021, sem deriva temporal; rótulos de listas públicas (fraudes não denunciadas
+- **Limitações:** a amostra tem 22% de fraudes, muito acima da proporção real (em produção a precision e o F1 seriam
+  menores e o limiar teria de ser recalibrado); dados estáticos de 2021, sem deriva temporal; rótulos de listas públicas (fraudes não denunciadas
   aparecem como legítimas); features agregadas, sem a sequência de transações nem o grafo de contrapartes; ~10 mil
   carteiras frente a milhões de endereços ativos.
 - **Uso recomendado:** priorizar revisões humanas, não bloquear automaticamente.

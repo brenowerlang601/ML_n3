@@ -61,6 +61,8 @@ def _uma_carteira(carteira: dict, meta: dict) -> tuple[dict, list[str]]:
             raise ValueError(f"valor inválido para '{n}': {v!r} (esperado um número)") from None
         if math.isnan(valores[n]):
             del valores[n]
+        elif math.isinf(valores[n]):
+            raise ValueError(f"valor inválido para '{n}': {v!r} (esperado um número finito)")
     if desconhecidos:
         raise ValueError(f"campos desconhecidos: {', '.join(desconhecidos)}")
     preenchidos = [f for f in feats if f not in valores]
