@@ -8,7 +8,8 @@
 4. busca os hiperparâmetros no treino inteiro e ajusta o modelo final;
 5. escolhe o limiar com previsões out-of-fold do treino;
 6. avalia UMA vez no teste (modelo final e baseline) e mede a importância por permutação;
-7. salva ``models/modelo_final.joblib`` e ``models/modelo_final.json``.
+7. salva ``models/modelo_final.joblib``, ``models/modelo_final_xgb.ubj`` (árvores, se o modelo
+   final for XGBoost) e ``models/modelo_final.json``.
 """
 from __future__ import annotations
 
