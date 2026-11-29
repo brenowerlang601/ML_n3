@@ -220,13 +220,13 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
 
 ## Integrantes e contribuições
 
-Todos participaram da definição do problema, da escolha do dataset e da revisão final dos resultados. Cada
-integrante ficou responsável por uma etapa do fluxo e apresenta essa parte:
+Todos participaram da definição do problema, da escolha do dataset e da revisão final dos resultados, acompanhando cada etapa do projeto. Cada integrante ficou responsável por uma etapa do fluxo, conforme a tabela abaixo:
 
-| Integrante | Contribuição |
-|---|---|
-| Breno | Estrutura do repositório e configuração central (`config.yaml`); fluxo de treino de ponta a ponta (`src/treinar.py`) e persistência do modelo final (`src/artefato.py`); organização dos commits no GitHub. |
-| Laura | Carga, limpeza e deduplicação dos dados e separação treino/teste (`src/dados.py`); análise exploratória ([`01_eda`](notebooks/01_eda.ipynb)), incluindo a descoberta da ausência de dados ERC20 nas fraudes. |
-| Eduarda | Pré-processamento (`src/preprocessamento.py`: log com sinal, mediana, padronização); definição dos candidatos, busca de hiperparâmetros e validação cruzada aninhada (`src/modelos.py`, [`02_modelagem`](notebooks/02_modelagem.ipynb)). |
-| Eduardo | Avaliação (`src/avaliacao.py`, [`03_avaliacao`](notebooks/03_avaliacao.ipynb)): escolha do limiar out-of-fold, métricas no teste, análise de erros, importância por permutação e experimento ERC20. |
-| Daniel | Demonstração de uso: função `prever` com explicação e CLI (`src/predicao.py`) e interface Streamlit (`app/demo.py`); testes automatizados (`tests/`); redação do README, considerações finais e referências. |
+| Integrante | Frente | Contribuição |
+|---|---|---|
+| Laura | Dados, ETL e versionamento | Ingestão e pré-processamento dos dados (`01_etl.ipynb`, `src/ingestao.py`, `src/preprocessamento.py`), divisão em lotes, versionamento dos dados (`data_version`), configuração central (`config.yaml`) e relatório em PDF; README final. |
+| Eduarda | Seleção e votação de features | Seleção de features por votação entre métodos (`02_votacao_features.ipynb`, `src/features.py`) e registro da tabela de votos no MLflow; Elaboração dos slides para apresentação do projeto. |
+| Breno | Competição e promoção de modelos | Treino e competição entre modelos (`03_treino_competicao.ipynb`, `src/modelagem.py`) e regra de seleção e promoção do modelo vigente (`04_selecao_promocao.ipynb`, `src/promocao.py`, `models/modelo_vigente.json`); README final. |
+| Daniel | Workflow, MLflow e previsões | Workflow automatizado (`pipeline_mlops.yml`), rastreamento de experimentos no MLflow (`src/rastreio.py`), persistência entre ciclos, previsões (`05_previsoes.ipynb`); README final. |
+| Eduardo | Painel de acompanhamento | Painel web em Vite + React + TypeScript (`web/`), exportação dos dados para o painel (`src/exportar_painel.py`) e deploy no GitHub Pages. |
+| Breno | Fase final do projeto | Validação cruzada aninhada, escolha do limiar out-of-fold, avaliação única no teste, análise de erros e experimento ERC20, demonstração em Streamlit e CLI, notebooks 01–03, testes automatizados e README final. |
