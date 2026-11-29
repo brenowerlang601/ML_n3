@@ -62,10 +62,10 @@ ML_n3/
 │   └── predicao.py          # prever(carteira) com explicação; python -m src.predicao
 ├── notebooks/               # 01_eda · 02_modelagem · 03_avaliacao (executados, com saídas)
 ├── app/demo.py              # demonstração em Streamlit
-├── models/                  # modelo final (joblib) + metadados (json)
+├── models/                  # modelo final (joblib + árvores do XGBoost em .ubj) + metadados (json)
 ├── reports/                 # tabela da CV, importância e figuras
 ├── exemplos/                # carteira de exemplo para a CLI
-└── tests/                   # 65 testes (pytest)
+└── tests/                   # 70 testes (pytest)
 ```
 
 ## Como executar
@@ -74,7 +74,7 @@ Requer **Python 3.12**.
 
 ```bash
 git clone https://github.com/brenowerlang601/ML_n3.git && cd ML_n3
-python3.12 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate   # Windows: py -3.12 -m venv .venv && .venv\Scripts\activate
 pip install -r requirements.txt
 
 streamlit run app/demo.py                               # demonstração (http://localhost:8501)
@@ -82,12 +82,15 @@ python -m src.predicao exemplos/carteira_exemplo.json   # prevê uma carteira pe
 python -m src.treinar                                   # refaz todo o treino e a avaliação (≈ 7 min)
 jupyter notebook notebooks/                             # notebooks 01 → 03
 
-pytest -q                                               # 62 testes (≈ 30 s)
+pytest -q                                               # 67 testes (≈ 40 s)
 pytest -m lento                                         # executa os 3 notebooks do zero (≈ 7 min)
 ```
 
-O modelo treinado já está em `models/`, então a demo e a CLI funcionam sem treinar. Tudo usa seed fixa (42): rodar
-`python -m src.treinar` de novo reproduz os mesmos números.
+O modelo treinado já está em `models/`, então a demo e a CLI funcionam sem treinar, em Windows, Linux ou macOS (as
+árvores do XGBoost ficam no formato próprio da biblioteca, que é o mesmo em qualquer sistema). Tudo usa seed fixa (42):
+rodar `python -m src.treinar` de novo no mesmo sistema reproduz os mesmos números; em outro sistema operacional os
+hiperparâmetros e o limiar escolhidos podem mudar um pouco (o F1 de teste variou de 0,965 para 0,962 num teste em
+Windows), sem alterar as conclusões.
 
 Como função:
 
@@ -198,8 +201,9 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
   features de grafo (quem transaciona com quem), validar em dados mais recentes e calibrar o limiar pelo custo real de
   cada tipo de erro.
 - **Relação com o trabalho anterior:** o mesmo dataset foi usado pelo grupo num pipeline de MLOps (Análise
-  Preditiva), com retreinamento agendado e promoção de modelos. Aqui o foco passou para a modelagem e a avaliação:
-  validação aninhada, limiar, análise de erros e o artefato ERC20.
+  Preditiva), com retreinamento agendado e promoção de modelos, disponível em
+  [danielfercope/ml_ops_eth](https://github.com/danielfercope/ml_ops_eth). Aqui o foco passou para a modelagem e a
+  avaliação: validação aninhada, limiar, análise de erros e o artefato ERC20.
 
 ## Referências
 
@@ -219,6 +223,11 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
 - Streamlit. Documentação. Disponível em: <https://docs.streamlit.io>.
 
 ## Integrantes e contribuições
+
+O projeto teve duas etapas. A primeira foi o pipeline de MLOps, no repositório
+[danielfercope/ml_ops_eth](https://github.com/danielfercope/ml_ops_eth): os arquivos de dados e ETL, votação de features,
+competição e promoção de modelos, workflow e painel citados na tabela estão lá, com o histórico de commits de cada
+integrante. A segunda é a fase final, neste repositório: modelagem, avaliação e demonstração.
 
 Todos participaram da definição do problema, da escolha do dataset e da revisão final dos resultados, acompanhando cada etapa do projeto. Cada integrante ficou responsável por uma etapa do fluxo, conforme a tabela abaixo:
 
