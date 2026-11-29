@@ -208,7 +208,7 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
 ## Referências
 
 - ALIYEV, V. *Ethereum Fraud Detection Dataset*. Kaggle, 2021. Disponível em:
-  <https://www.kaggle.com/datasets/vagifa/ethereum-frauddetection-dataset>.
+  <https://www.kaggle.com/datasets/vagifa/ethereum-frauddetection-dataset>. Acesso em: 23 nov. 2026.
 - PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, v. 12,
   p. 2825–2830, 2011.
 - CHEN, T.; GUESTRIN, C. XGBoost: A Scalable Tree Boosting System. In: *Proceedings of the 22nd ACM SIGKDD*, 2016.
@@ -220,7 +220,7 @@ qualquer modelo. Quando campos ERC20 não são informados, a resposta traz um av
   *BMC Bioinformatics*, v. 7, 91, 2006.
 - BREIMAN, L. Statistical Modeling: The Two Cultures. *Statistical Science*, v. 16, n. 3, p. 199–231, 2001
   (importância por permutação).
-- Streamlit. Documentação. Disponível em: <https://docs.streamlit.io>.
+- Streamlit. Documentação. Disponível em: <https://docs.streamlit.io>. Acesso em: 23 nov. 2026.
 
 ## Integrantes e contribuições
 
