@@ -1,5 +1,5 @@
-# Python 3.12. Versões exatas: o modelo salvo (joblib) só carrega de volta
-# com as mesmas versões de scikit-learn e XGBoost.
+# Python 3.12. Versões exatas: o pré-processamento salvo (joblib) só carrega de volta
+# com a mesma versão do scikit-learn; as árvores do XGBoost (.ubj) são portáteis.
 pandas==3.1.1
 numpy==2.5.5
 scikit-learn==1.9.1
